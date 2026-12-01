@@ -1,0 +1,679 @@
+Initializing the backend...
+
+Initializing provider plugins...
+- Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.74.0
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+Warning: Deprecated flag: -state
+
+Use the "path" attribute within the "local" backend to specify a file for
+state storage
+data.aws_availability_zones.available: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_partition.current: Reading...
+aws_cloudwatch_log_group.chatbot: Refreshing state... [id=/ecs/day16-2a202603621-tf]
+aws_ecr_repository.chatbot: Refreshing state... [id=day16-2a202603621-tf]
+aws_ecs_cluster.lab: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:<account>:cluster/day16-2a202603621-tf]
+aws_vpc.lab: Refreshing state... [id=vpc-0b70a2cef26f7042c]
+data.aws_partition.current: Read complete after 0s [id=aws]
+data.aws_caller_identity.current: Read complete after 0s [id=<account>]
+aws_iam_role.execution: Refreshing state... [id=day16-2a202603621-tf-execution]
+data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2]
+aws_iam_role_policy.image_and_logs: Refreshing state... [id=day16-2a202603621-tf-execution:PullImageAndWriteLogs]
+aws_iam_role_policy.runtime_key[0]: Refreshing state... [id=day16-2a202603621-tf-execution:ReadChatbotKey]
+aws_ecs_task_definition.chatbot[0]: Refreshing state... [id=day16-2a202603621-tf]
+aws_internet_gateway.lab: Refreshing state... [id=igw-07531829e8a4ecd68]
+aws_subnet.public["b"]: Refreshing state... [id=subnet-02c4c8f9e05e53078]
+aws_subnet.public["a"]: Refreshing state... [id=subnet-0854a210fadea9802]
+aws_security_group.chatbot: Refreshing state... [id=sg-06fb4634722a1e189]
+aws_route_table.public: Refreshing state... [id=rtb-0e7eecc0a88721882]
+aws_vpc_security_group_ingress_rule.student: Refreshing state... [id=sgr-03b72300017237170]
+aws_vpc_security_group_egress_rule.https: Refreshing state... [id=sgr-04e668e0932129aa9]
+aws_route_table_association.public["a"]: Refreshing state... [id=rtbassoc-0a3b8adb527f89a21]
+aws_route_table_association.public["b"]: Refreshing state... [id=rtbassoc-0d9e31cfa46de90a5]
+aws_ecs_service.chatbot[0]: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_log_group.chatbot will be destroyed
+  - resource "aws_cloudwatch_log_group" "chatbot" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:<account>:log-group:/ecs/day16-2a202603621-tf" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/ecs/day16-2a202603621-tf" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/ecs/day16-2a202603621-tf" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 3 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_ecr_repository.chatbot will be destroyed
+  - resource "aws_ecr_repository" "chatbot" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<account>:repository/day16-2a202603621-tf" -> null
+      - force_delete         = true -> null
+      - id                   = "day16-2a202603621-tf" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "day16-2a202603621-tf" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<account>" -> null
+      - repository_url       = "<account>.dkr.ecr.ap-southeast-2.amazonaws.com/day16-2a202603621-tf" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecs_cluster.lab will be destroyed
+  - resource "aws_ecs_cluster" "lab" {
+      - arn      = "arn:aws:ecs:ap-southeast-2:<account>:cluster/day16-2a202603621-tf" -> null
+      - id       = "arn:aws:ecs:ap-southeast-2:<account>:cluster/day16-2a202603621-tf" -> null
+      - name     = "day16-2a202603621-tf" -> null
+      - region   = "ap-southeast-2" -> null
+      - tags     = {} -> null
+      - tags_all = {
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+
+      - setting {
+          - name  = "containerInsights" -> null
+          - value = "disabled" -> null
+        }
+    }
+
+  # aws_ecs_service.chatbot[0] will be destroyed
+  - resource "aws_ecs_service" "chatbot" {
+      - arn                                = "arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:ap-southeast-2:<account>:cluster/day16-2a202603621-tf" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 1 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - health_check_grace_period_seconds  = 0 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "chatbot" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "ap-southeast-2" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:ap-southeast-2:<account>:task-definition/day16-2a202603621-tf:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = true -> null
+
+      - deployment_circuit_breaker {
+          - enable   = true -> null
+          - rollback = true -> null
+        }
+
+      - deployment_configuration {
+          - bake_time_in_minutes = "0" -> null
+          - strategy             = "ROLLING" -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - network_configuration {
+          - assign_public_ip = true -> null
+          - security_groups  = [
+              - "sg-06fb4634722a1e189",
+            ] -> null
+          - subnets          = [
+              - "subnet-02c4c8f9e05e53078",
+              - "subnet-0854a210fadea9802",
+            ] -> null
+        }
+    }
+
+  # aws_ecs_task_definition.chatbot[0] will be destroyed
+  - resource "aws_ecs_task_definition" "chatbot" {
+      - arn                      = "arn:aws:ecs:ap-southeast-2:<account>:task-definition/day16-2a202603621-tf:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:ap-southeast-2:<account>:task-definition/day16-2a202603621-tf" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - environment      = [
+                      - {
+                          - name  = "APP_VERSION"
+                          - value = "v1"
+                        },
+                      - {
+                          - name  = "LLM_MODEL"
+                          - value = "gemini-3.5-flash-lite"
+                        },
+                      - {
+                          - name  = "LLM_PROVIDER"
+                          - value = "gemini"
+                        },
+                    ]
+                  - essential        = true
+                  - healthCheck      = {
+                      - command     = [
+                          - "CMD",
+                          - "python",
+                          - "-c",
+                          - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)",
+                        ]
+                      - interval    = 10
+                      - retries     = 3
+                      - startPeriod = 20
+                      - timeout     = 5
+                    }
+                  - image            = "<account>.dkr.ecr.ap-southeast-2.amazonaws.com/day16-2a202603621-tf@sha256:5021111821dca49f12b9a34d6cd8f98f27ad791f336c3e9efa312c0f046f3b6b"
+                  - logConfiguration = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/ecs/day16-2a202603621-tf"
+                          - awslogs-region        = "ap-southeast-2"
+                          - awslogs-stream-prefix = "ecs"
+                        }
+                    }
+                  - mountPoints      = []
+                  - name             = "chatbot"
+                  - portMappings     = [
+                      - {
+                          - containerPort = 8080
+                          - hostPort      = 8080
+                          - protocol      = "tcp"
+                        },
+                    ]
+                  - secrets          = [
+                      - {
+                          - name      = "LLM_API_KEY"
+                          - valueFrom = "arn:aws:ssm:ap-southeast-2:<account>:parameter/day16/terraform/day16-2a202603621-tf/9eb1ac8c-96a0-1cb3-32d9-45381ca38cc9/llm-api-key/gemini"
+                        },
+                    ]
+                  - systemControls   = []
+                  - volumesFrom      = []
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<account>:role/day16-2a202603621-tf-execution" -> null
+      - family                   = "day16-2a202603621-tf" -> null
+      - id                       = "day16-2a202603621-tf" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "ap-southeast-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+      - track_latest             = false -> null
+        # (3 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "X86_64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_iam_role.execution will be destroyed
+  - resource "aws_iam_role" "execution" {
+      - arn                   = "arn:aws:iam::<account>:role/day16-2a202603621-tf-execution" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Condition = {
+                          - StringEquals = {
+                              - "aws:SourceAccount" = "<account>"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-30T10:14:37Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "day16-2a202603621-tf-execution" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "day16-2a202603621-tf-execution" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+      - unique_id             = "AROA2ZBZP4OAZVTVX7ICG" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "PullImageAndWriteLogs" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "ecr:GetAuthorizationToken"
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "ecr:BatchCheckLayerAvailability",
+                              - "ecr:BatchGetImage",
+                              - "ecr:GetDownloadUrlForLayer",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:ecr:ap-southeast-2:<account>:repository/day16-2a202603621-tf"
+                        },
+                      - {
+                          - Action   = [
+                              - "logs:CreateLogStream",
+                              - "logs:PutLogEvents",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:logs:ap-southeast-2:<account>:log-group:/ecs/day16-2a202603621-tf:log-stream:*"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+      - inline_policy {
+          - name   = "ReadChatbotKey" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "ssm:GetParameters"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:ssm:ap-southeast-2:<account>:parameter/day16/terraform/day16-2a202603621-tf/9eb1ac8c-96a0-1cb3-32d9-45381ca38cc9/llm-api-key/gemini"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.image_and_logs will be destroyed
+  - resource "aws_iam_role_policy" "image_and_logs" {
+      - id          = "day16-2a202603621-tf-execution:PullImageAndWriteLogs" -> null
+      - name        = "PullImageAndWriteLogs" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "ecr:GetAuthorizationToken"
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "ecr:BatchCheckLayerAvailability",
+                          - "ecr:BatchGetImage",
+                          - "ecr:GetDownloadUrlForLayer",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:ecr:ap-southeast-2:<account>:repository/day16-2a202603621-tf"
+                    },
+                  - {
+                      - Action   = [
+                          - "logs:CreateLogStream",
+                          - "logs:PutLogEvents",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:logs:ap-southeast-2:<account>:log-group:/ecs/day16-2a202603621-tf:log-stream:*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "day16-2a202603621-tf-execution" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.runtime_key[0] will be destroyed
+  - resource "aws_iam_role_policy" "runtime_key" {
+      - id          = "day16-2a202603621-tf-execution:ReadChatbotKey" -> null
+      - name        = "ReadChatbotKey" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "ssm:GetParameters"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:ssm:ap-southeast-2:<account>:parameter/day16/terraform/day16-2a202603621-tf/9eb1ac8c-96a0-1cb3-32d9-45381ca38cc9/llm-api-key/gemini"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "day16-2a202603621-tf-execution" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_internet_gateway.lab will be destroyed
+  - resource "aws_internet_gateway" "lab" {
+      - arn      = "arn:aws:ec2:ap-southeast-2:<account>:internet-gateway/igw-07531829e8a4ecd68" -> null
+      - id       = "igw-07531829e8a4ecd68" -> null
+      - owner_id = "<account>" -> null
+      - region   = "ap-southeast-2" -> null
+      - tags     = {} -> null
+      - tags_all = {
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+      - vpc_id   = "vpc-0b70a2cef26f7042c" -> null
+    }
+
+  # aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:<account>:route-table/rtb-0e7eecc0a88721882" -> null
+      - id               = "rtb-0e7eecc0a88721882" -> null
+      - owner_id         = "<account>" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-07531829e8a4ecd68"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {} -> null
+      - tags_all         = {
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+      - vpc_id           = "vpc-0b70a2cef26f7042c" -> null
+    }
+
+  # aws_route_table_association.public["a"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0a3b8adb527f89a21" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0e7eecc0a88721882" -> null
+      - subnet_id      = "subnet-0854a210fadea9802" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public["b"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0d9e31cfa46de90a5" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0e7eecc0a88721882" -> null
+      - subnet_id      = "subnet-02c4c8f9e05e53078" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.chatbot will be destroyed
+  - resource "aws_security_group" "chatbot" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<account>:security-group/sg-06fb4634722a1e189" -> null
+      - description            = "Day 16 chatbot traffic" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-06fb4634722a1e189" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "14.238.145.227/32",
+                ]
+              - from_port        = 8080
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 8080
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - name                   = "day16-2a202603621-tf-chatbot" -> null
+      - owner_id               = "<account>" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+      - vpc_id                 = "vpc-0b70a2cef26f7042c" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.public["a"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<account>:subnet/subnet-0854a210fadea9802" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.16.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0854a210fadea9802" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<account>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "day16-2a202603621-tf-public-a"
+        } -> null
+      - tags_all                                       = {
+          - "Name"   = "day16-2a202603621-tf-public-a"
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+      - vpc_id                                         = "vpc-0b70a2cef26f7042c" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public["b"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<account>:subnet/subnet-02c4c8f9e05e53078" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.16.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-02c4c8f9e05e53078" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<account>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "day16-2a202603621-tf-public-b"
+        } -> null
+      - tags_all                                       = {
+          - "Name"   = "day16-2a202603621-tf-public-b"
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+      - vpc_id                                         = "vpc-0b70a2cef26f7042c" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_vpc.lab will be destroyed
+  - resource "aws_vpc" "lab" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:<account>:vpc/vpc-0b70a2cef26f7042c" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.16.0.0/16" -> null
+      - default_network_acl_id               = "acl-03df777cc2c94c826" -> null
+      - default_route_table_id               = "rtb-054ae890ae2d406a5" -> null
+      - default_security_group_id            = "sg-097400515fad08513" -> null
+      - dhcp_options_id                      = "dopt-07590a5a5957cf665" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0b70a2cef26f7042c" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-054ae890ae2d406a5" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "<account>" -> null
+      - region                               = "ap-southeast-2" -> null
+      - tags                                 = {
+          - "Name" = "day16-2a202603621-tf"
+        } -> null
+      - tags_all                             = {
+          - "Name"   = "day16-2a202603621-tf"
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc_security_group_egress_rule.https will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "https" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<account>:security-group-rule/sgr-04e668e0932129aa9" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-04e668e0932129aa9" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-06fb4634722a1e189" -> null
+      - security_group_rule_id = "sgr-04e668e0932129aa9" -> null
+      - tags_all               = {
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.student will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "student" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<account>:security-group-rule/sgr-03b72300017237170" -> null
+      - cidr_ipv4              = "14.238.145.227/32" -> null
+      - from_port              = 8080 -> null
+      - id                     = "sgr-03b72300017237170" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-06fb4634722a1e189" -> null
+      - security_group_rule_id = "sgr-03b72300017237170" -> null
+      - tags_all               = {
+          - "course" = "day16"
+          - "lab"    = "day16-2a202603621-tf"
+        } -> null
+      - to_port                = 8080 -> null
+    }
+
+Plan: 0 to add, 0 to change, 18 to destroy.
+
+Changes to Outputs:
+  - ecs_cluster    = "day16-2a202603621-tf" -> null
+  - log_group      = "/ecs/day16-2a202603621-tf" -> null
+  - repository_url = "<account>.dkr.ecr.ap-southeast-2.amazonaws.com/day16-2a202603621-tf" -> null
+aws_ecs_service.chatbot[0]: Destroying... [id=arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot]
+aws_ecs_service.chatbot[0]: Still destroying... [id=arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot, 00m10s elapsed]
+aws_ecs_service.chatbot[0]: Still destroying... [id=arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot, 00m20s elapsed]
+aws_ecs_service.chatbot[0]: Still destroying... [id=arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot, 00m30s elapsed]
+aws_ecs_service.chatbot[0]: Still destroying... [id=arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot, 00m40s elapsed]
+aws_ecs_service.chatbot[0]: Still destroying... [id=arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot, 00m50s elapsed]
+aws_ecs_service.chatbot[0]: Still destroying... [id=arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot, 01m00s elapsed]
+aws_ecs_service.chatbot[0]: Still destroying... [id=arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot, 01m10s elapsed]
+aws_ecs_service.chatbot[0]: Still destroying... [id=arn:aws:ecs:ap-southeast-2:<account>:service/day16-2a202603621-tf/chatbot, 01m20s elapsed]
+aws_ecs_service.chatbot[0]: Destruction complete after 1m25s
+aws_route_table_association.public["a"]: Destroying... [id=rtbassoc-0a3b8adb527f89a21]
+aws_iam_role_policy.image_and_logs: Destroying... [id=day16-2a202603621-tf-execution:PullImageAndWriteLogs]
+aws_iam_role_policy.runtime_key[0]: Destroying... [id=day16-2a202603621-tf-execution:ReadChatbotKey]
+aws_route_table_association.public["b"]: Destroying... [id=rtbassoc-0d9e31cfa46de90a5]
+aws_ecs_cluster.lab: Destroying... [id=arn:aws:ecs:ap-southeast-2:<account>:cluster/day16-2a202603621-tf]
+aws_vpc_security_group_egress_rule.https: Destroying... [id=sgr-04e668e0932129aa9]
+aws_vpc_security_group_ingress_rule.student: Destroying... [id=sgr-03b72300017237170]
+aws_ecs_task_definition.chatbot[0]: Destroying... [id=day16-2a202603621-tf]
+aws_ecs_task_definition.chatbot[0]: Destruction complete after 1s
+aws_ecs_cluster.lab: Destruction complete after 1s
+aws_iam_role_policy.image_and_logs: Destruction complete after 1s
+aws_cloudwatch_log_group.chatbot: Destroying... [id=/ecs/day16-2a202603621-tf]
+aws_ecr_repository.chatbot: Destroying... [id=day16-2a202603621-tf]
+aws_iam_role_policy.runtime_key[0]: Destruction complete after 1s
+aws_iam_role.execution: Destroying... [id=day16-2a202603621-tf-execution]
+aws_vpc_security_group_ingress_rule.student: Destruction complete after 2s
+aws_vpc_security_group_egress_rule.https: Destruction complete after 2s
+aws_security_group.chatbot: Destroying... [id=sg-06fb4634722a1e189]
+aws_route_table_association.public["b"]: Destruction complete after 2s
+aws_route_table_association.public["a"]: Destruction complete after 2s
+aws_route_table.public: Destroying... [id=rtb-0e7eecc0a88721882]
+aws_subnet.public["a"]: Destroying... [id=subnet-0854a210fadea9802]
+aws_subnet.public["b"]: Destroying... [id=subnet-02c4c8f9e05e53078]
+aws_iam_role.execution: Destruction complete after 1s
+aws_cloudwatch_log_group.chatbot: Destruction complete after 1s
+aws_ecr_repository.chatbot: Destruction complete after 2s
+aws_subnet.public["a"]: Destruction complete after 1s
+aws_subnet.public["b"]: Destruction complete after 1s
+aws_security_group.chatbot: Destruction complete after 1s
+aws_route_table.public: Destruction complete after 1s
+aws_internet_gateway.lab: Destroying... [id=igw-07531829e8a4ecd68]
+aws_internet_gateway.lab: Destruction complete after 1s
+aws_vpc.lab: Destroying... [id=vpc-0b70a2cef26f7042c]
+aws_vpc.lab: Destruction complete after 1s
+
+Destroy complete! Resources: 18 destroyed.
+cleanup_ok lab=day16-2a202603621-tf

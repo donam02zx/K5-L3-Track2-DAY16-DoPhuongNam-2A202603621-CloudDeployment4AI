@@ -5,6 +5,9 @@ root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 # shellcheck source=scripts/lab_state.sh
 source "$root/scripts/lab_state.sh"
 export AWS_PAGER=''
+# Git Bash on Windows rewrites args like /day16/... into C:/Program Files/Git/day16/...
+# Keep SSM parameter and log group names intact; real file paths are still converted.
+export MSYS2_ARG_CONV_EXCL="/day16/;/ecs/;Key=Name${MSYS2_ARG_CONV_EXCL:+;$MSYS2_ARG_CONV_EXCL}"
 region=${AWS_REGION:-us-east-1}
 name=${LAB_NAME:?Set LAB_NAME to a unique day16- name.}
 action=${1:-}
@@ -27,6 +30,11 @@ fi
 
 aw() {
   aws --region "$region" "$@"
+}
+
+# Native Windows aws.exe cannot read Git Bash paths such as /tmp/...; convert them.
+native_path() {
+  if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s\n' "$1"; fi
 }
 
 load_cli_state() {
@@ -62,7 +70,7 @@ apply_stack() {
     role_flags=(--role-arn "$AWS_CLOUDFORMATION_ROLE_ARN")
   fi
   if [[ $# == 0 ]]; then
-    aw cloudformation create-stack --stack-name "$name" --template-body "file://$root/aws/infra.yaml" \
+    aw cloudformation create-stack --stack-name "$name" --template-body "file://$(native_path "$root/aws/infra.yaml")" \
       --capabilities CAPABILITY_IAM --tags "Key=course,Value=day16" "Key=day16_owner,Value=$owner" \
       "${role_flags[@]+"${role_flags[@]}"}" --parameters "ParameterKey=StudentCidr,ParameterValue=$student_cidr"
     aw cloudformation wait stack-create-complete --stack-name "$name"
@@ -109,7 +117,7 @@ runtime_key_arn() {
     python3 "$root/app/read_key.py" "$env_file" |
       python3 -c 'import json,sys; json.dump({"Name":sys.argv[1],"Value":sys.stdin.read(),"Type":"SecureString","Tags":[{"Key":"course","Value":"day16"}]}, sys.stdout)' \
         "$parameter" > "$key_input" || return
-    aw ssm put-parameter --cli-input-json "file://$key_input" --output text >/dev/null || return
+    aw ssm put-parameter --cli-input-json "file://$(native_path "$key_input")" --output text >/dev/null || return
     arn=$(parameter_arn "$parameter") || return
   fi
 
@@ -236,7 +244,7 @@ case "$action" in
     trap 'rm -f "$key_input"' EXIT
     python3 "$root/app/read_key.py" "$env_file" > "$key_input"
     aw secretsmanager create-secret --name "day16/$name/llm-api-key/$provider" \
-      --secret-string "file://$key_input" --tags Key=course,Value=day16 --query ARN --output text
+      --secret-string "file://$(native_path "$key_input")" --tags Key=course,Value=day16 --query ARN --output text
     ;;
   endpoint) endpoint ;;
   verify)
